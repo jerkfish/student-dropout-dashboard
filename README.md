@@ -2,7 +2,7 @@
 
 An interactive Power BI dashboard and a 49-page analytical report built for
 **DSC651 Data Representation and Reporting Techniques** at Universiti Teknologi MARA
-(UiTM Shah Alam), CDCS2306B Group 4.
+(UiTM Shah Alam).
 
 The project turns 4,424 historical student records into a dashboard that helps a
 reader move from the whole population down to a single course, age band or financial
@@ -96,7 +96,7 @@ Requires pandas, openpyxl, statsmodels and scipy.
 
 ## Team and contribution
 
-This is academic coursework produced by **CDCS2306B Group 4** (ten members) for
+This is academic coursework produced for
 DSC651. The dashboard, the written report and the analysis were a group effort.
 
 This copy is maintained by one of the group members (GitHub:
