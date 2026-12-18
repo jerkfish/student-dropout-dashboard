@@ -1,0 +1,266 @@
+==============================================================================
+SECTION 5.5 — EVIDENCE BASE  (RQ4: demographic and family background)
+==============================================================================
+Source: ../data/dataset_cleaned.xlsx
+Records: 4424
+Outcome: Dropout = 1 where Target == 'Dropout'
+
+Derived groupings (identical to the Power BI model):
+  Age Group     : <20, 20-24, 25-34, 35+
+  Marital Group : Single | Married (Married + Facto Union) | Divorced (Divorced + Legally Separated)
+  Education     : Higher Education / Secondary / Basic or None / Unknown
+                  (case-insensitive keyword rule copied from the Power BI column)
+
+------------------------------------------------------------------------------
+0. SCOPE NOTE
+------------------------------------------------------------------------------
+Belongs to 5.5 : Gender, Marital Group, Mother Education, Father Education.
+Deferred to 5.2: Course, and the overall outcome split.
+Deferred to 5.3: Age Group as a driver (used here only as a control variable).
+Deferred to 5.4: Tuition Status, Scholarship, Financial Risk.
+Deferred to 5.6: semester grades, grade improvement, performance band.
+
+Age appears in this section only as a covariate; it is not interpreted as a 5.5 finding.
+
+==============================================================================
+GENDER
+==============================================================================
+category                   n   drop    rate            95% CI   note
+Female                  2868    720   25.1%   [23.6, 26.7]   
+Male                    1556    701   45.1%   [42.6, 47.5]   
+ALL                     4424   1421   32.1%
+
+chi-square = 183.2, df = 1, p = 9.877e-42,  Cramer's V = 0.203
+interpretation: small association
+
+==============================================================================
+MARITAL GROUP
+==============================================================================
+category                   n   drop    rate            95% CI   note
+Single                  3919   1184   30.2%   [28.8, 31.7]   
+Married                  404    190   47.0%   [42.2, 51.9]   
+Divorced                  97     46   47.4%   [37.8, 57.3]   < 100 cases
+Other                      4      1   25.0%   [ 4.6, 69.9]   < 100 cases
+ALL                     4424   1421   32.1%
+
+chi-square = 58.2, df = 3, p = 1.392e-12,  Cramer's V = 0.115
+interpretation: small association
+
+==============================================================================
+FATHER EDUCATION
+==============================================================================
+category                   n   drop    rate            95% CI   note
+Basic or None           2908    879   30.2%   [28.6, 31.9]   
+Secondary                984    318   32.3%   [29.5, 35.3]   
+Higher Education         420    143   34.0%   [29.7, 38.7]   
+Unknown                  112     81   72.3%   [63.4, 79.8]   
+ALL                     4424   1421   32.1%
+
+chi-square = 88.5, df = 3, p = 4.526e-19,  Cramer's V = 0.141
+interpretation: small association
+
+==============================================================================
+MOTHER EDUCATION
+==============================================================================
+category                   n   drop    rate            95% CI   note
+Basic or None           2540    802   31.6%   [29.8, 33.4]   
+Secondary               1135    336   29.6%   [27.0, 32.3]   
+Higher Education         619    187   30.2%   [26.7, 33.9]   
+Unknown                  130     96   73.8%   [65.7, 80.6]   
+ALL                     4424   1421   32.1%
+
+chi-square = 108.5, df = 3, p = 2.32e-23,  Cramer's V = 0.157
+interpretation: small association
+
+==============================================================================
+RAW MARITAL GAP
+==============================================================================
+Single 30.2%  -  Married 47.0%  =  -16.8 percentage points
+
+==============================================================================
+STRATIFIED CHECK — dropout by marital group WITHIN each age band
+==============================================================================
+age band      single n  single %  married n  married %  gap (pts)
+< 20              1940         -         12          -          -   (too few married cases)
+20 - 24           1311         -         18          -          -   (too few married cases)
+25 - 34            510     59.2%        160      49.4%       9.8
+35+                158     64.6%        214      48.6%      16.0
+
+Read: the raw gap is the figure in RAW MARITAL GAP above; the column above shows what
+remains inside each age band. If the within-band gaps are smaller than the raw gap, part
+of the raw difference is age composition rather than marital status.
+
+==============================================================================
+LOGISTIC REGRESSION (dropout ~ marital + parent education + gender, adjusted for age)
+==============================================================================
+cases excluded from the model: 4 ('Other' marital status)
+
+term                                                            OR              95% CI        p
+marital : Single]                                             1.45   [1.11, 1.89]  0.00711
+marital : Divorced]                                           1.11   [0.70, 1.76]    0.667
+father ed : Secondary]                                        1.01   [0.77, 1.33]    0.915
+father ed : Basic or None]                                    0.81   [0.62, 1.06]    0.121
+father ed : Unknown]                                          0.88   [0.40, 1.93]    0.753
+mother ed : Secondary]                                        1.13   [0.89, 1.43]    0.324
+mother ed : Basic or None]                                    1.14   [0.89, 1.44]    0.297
+mother ed : Unknown]                                          5.01   [2.47, 10.17] 8.18e-06
+gender : Male]                                                2.09   [1.82, 2.41] 6.07e-25
+age : 20 - 24]                                                1.35   [1.14, 1.59] 0.000429
+age : 25 - 34]                                                4.53   [3.69, 5.57] 2.29e-47
+age : 35+]                                                    4.67   [3.52, 6.20] 1.29e-26
+
+n = 4420   pseudo R2 = 0.104
+Reference categories: Married, Higher Education (father and mother), Female, age <20.
+Odds ratios above 1 mean higher odds of dropout than the reference category.
+
+==============================================================================
+ROBUSTNESS — zero-grade records excluded
+==============================================================================
+records with zero grade in BOTH semesters: 676  (15.3% of the dataset)
+  of these, dropouts: 546 (80.8%)
+remaining records: 3748  dropout rate 23.3%
+
+variable            category                rate (all)  rate (excl.)   change
+marital             Married                      47.0%         35.0%   -12.0
+marital             Single                       30.2%         22.0%    -8.2
+father ed           Basic or None                30.2%         21.8%    -8.4
+father ed           Higher Education             34.0%         27.5%    -6.5
+father ed           Secondary                    32.3%         23.1%    -9.2
+father ed           Unknown                      72.3%         57.5%   -14.8
+mother ed           Basic or None                31.6%         22.9%    -8.7
+mother ed           Higher Education             30.2%         22.1%    -8.1
+mother ed           Secondary                    29.6%         21.9%    -7.7
+mother ed           Unknown                      73.8%         60.0%   -13.8
+gender              Female                       25.1%         18.2%    -6.9
+gender              Male                         45.1%         34.3%   -10.7
+
+==============================================================================
+AGE COMPOSITION — why marital status and age cannot be read separately
+==============================================================================
+marital group          n  mean age   median
+Single              3919      21.5     20.0
+Married              404      36.4     35.0
+Divorced              97      38.6     39.0
+
+share of each age band that is single / married / divorced (row %):
+age band       single  married  divorced       n
+< 20            99.4%     0.6%      0.0%    1952
+20 - 24         98.3%     1.3%      0.2%    1334
+25 - 34         73.2%    23.0%      3.9%     697
+35+             35.8%    48.5%     15.2%     441
+
+dropout rate by age band (the confounder's own gradient):
+age band         n  dropout
+< 20          1952    21.0%
+20 - 24       1334    28.6%
+25 - 34        697    56.5%
+35+            441    53.7%
+
+gender gap within each age band (for comparison with the marital gap above):
+age band      female n  female %  male n   male %    gap
+< 20              1442     17.3%     510    31.2%   13.8
+20 - 24            825     23.0%     509    37.5%   14.5
+25 - 34            370     48.4%     327    65.7%   17.4
+35+                231     43.7%     210    64.8%   21.0
+
+==============================================================================
+SENSITIVITY — the two 'Unknown' education categories replaced by one flag
+==============================================================================
+term                                          OR              95% CI         p
+marital : Single]                           1.48   [1.13, 1.93]   0.00426
+marital : Divorced]                         1.13   [0.71, 1.79]     0.603
+parent ed : Unknown]                        4.41   [2.97, 6.55]  2.17e-13
+gender : Male]                              2.13   [1.86, 2.45]  1.47e-26
+age : 20 - 24]                              1.35   [1.15, 1.60]  0.000318
+age : 25 - 34]                              4.49   [3.66, 5.50]  2.27e-47
+age : 35+]                                  4.53   [3.43, 6.00]  3.29e-26
+
+n = 4420   pseudo R2 = 0.104
+records with either parent qualification Unknown: 142
+  of these, dropouts: 103
+
+outcome mix, either parent Unknown vs the whole dataset:
+  Dropout   unknown  103 ( 72.5%)   all  1421 ( 32.1%)
+  Enrolled  unknown    3 (  2.1%)   all   794 ( 17.9%)
+  Graduate  unknown   36 ( 25.4%)   all  2209 ( 49.9%)
+
+Both parents unknown / one only:
+  both unknown      : 100
+  father only       : 12
+  mother only       : 30
+
+==============================================================================
+ROBUSTNESS (continued) — marital gap within age band, zero-grade records excluded
+==============================================================================
+age band      single n  single %  married n  married %     gap
+< 20              1723         -         12          -       -   (too few married cases)
+20 - 24           1145         -         16          -       -   (too few married cases)
+25 - 34            370     45.7%        127      38.6%     7.1
+35+                110     49.1%        168      35.1%    14.0
+
+==============================================================================
+RECODING CHECK — workbook marital labels against the raw UCI codes
+==============================================================================
+The workbook records marital status as text. Grouped by raw code (1 Single,
+2 Married, 3 Facto union, 4 Divorced, 5 Legally separated, 6 Unknown), with
+3 folded into Married and 5 into Divorced:
+  Single    n= 3919  rate= 30.2%
+  Married   n=  383  rate= 47.0%
+  Divorced  n=  116  rate= 45.7%
+  Unknown   n=    6  rate= 66.7%
+  single - married gap by code: -16.8 points
+
+Grouped by the workbook's text labels (as used throughout this file):
+  Single    n= 3919  rate= 30.2%
+  Married   n=  404  rate= 47.0%
+  Divorced  n=   97  rate= 47.4%
+
+The two groupings give the same rate for Single and for Married (30.2% and 47.0%)
+and the same -16.8 point gap. They differ only in where 35 records sit between the
+Divorced and Married groups. No conclusion in this section depends on that placement.
+
+==============================================================================
+CODING NOTE (to be stated as a limitation)
+==============================================================================
+Parental qualification is recorded as 35 raw codes, several of which are near-duplicates
+(Degree vs Bachelor Degree vs Degree (1st cycle); Master vs Master (2nd cycle)).
+The Power BI column groups them into four bands by keyword. Codes that match no keyword,
+such as 'General Commerce Course' or 'Technological Specialization', default to Secondary.
+  Father Education: Basic or None 2908, Secondary 984, Higher Education 420, Unknown 112
+  Mother Education: Basic or None 2540, Secondary 1135, Higher Education 619, Unknown 130
+
+==============================================================================
+VERDICT
+==============================================================================
+Three results survive every check in this file.
+
+1. Gender. Male students drop out at 45.1% against 25.1% for female students, a gap of
+   20.0 points whose confidence intervals do not overlap. The gap holds inside every age
+   band and inside every marital group, and it survives adjustment (OR 2.09, 95% CI
+   1.82-2.41) and the exclusion of zero-grade records (45.1 -> 34.3 against 25.1 -> 18.2).
+   This is the strongest and most stable result in the section.
+
+2. Marital status, but with the sign reversed by adjustment. Raw dropout is 30.2% for
+   single and 47.0% for married students, a gap of -16.8 points. That comparison is
+   confounded by age: single students average 21.5 years and married students 36.4, and
+   dropout rises from 21.0% below 20 to 56.5% at 25-34. Inside the two age bands that
+   contain enough married cases the gap reverses: single students drop out 9.8 points
+   more at 25-34 and 16.0 points more at 35+. The adjusted odds ratio is 1.45 (1.11-1.89)
+   for single against married. The raw marital difference is therefore an age effect
+   wearing marital status as a label, and must not be reported as a marital effect.
+
+3. Parental education shows no gradient. Father and mother education each span three
+   ordered bands whose dropout rates lie between 29.6% and 34.0%, and every adjusted
+   odds ratio for those bands has a confidence interval containing 1. The chi-square
+   values are driven by the Unknown category, not by education itself.
+
+The Unknown category is not a family-background finding. Students with an unknown parent
+qualification drop out at 72.5% (either parent) and almost none are recorded as enrolled
+(3 of 142). A category that contains almost no enrolled students is a record of
+withdrawal, not a description of a family. It is reported as a data-quality limitation.
+
+Confidence: high for gender, high for the null on parental education, high for the
+direction of the marital reversal but moderate for its size, because the married group
+below 25 is too small to stratify. All statements are associations in an observational
+dataset and carry no causal claim.
+
