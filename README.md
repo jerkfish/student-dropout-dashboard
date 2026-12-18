@@ -82,7 +82,7 @@ data/
   dataset_cleaned.xlsx      cleaned and labelled dataset used by the Power BI model
   raw_data.csv              raw UCI dataset
 report/
-  DSC651_Group4_Report.pdf  full written report, 49 pages
+  DSC651_Magazine_DRAFT_NO_MEMBERS.pdf  full written report, 49 pages
 ```
 
 Run the analysis from the `analysis` folder:
